@@ -1,0 +1,1 @@
+export { LANGUAGE_NAMES, SUPPORTED_LANGUAGES } from "./i18n.ts"

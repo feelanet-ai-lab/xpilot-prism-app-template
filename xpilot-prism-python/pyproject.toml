@@ -1,0 +1,24 @@
+# 워크스페이스 뿌리. 실행 코드는 없고, 어느 폴더가 구성원인지와 모든 구성원이 같이 쓰는 도구 설정만 둔다.
+# [project] 가 없어 이 파일 자체는 설치되는 패키지가 아니다.
+
+[tool.uv.workspace]
+# 서버는 apps/, 서버들이 같이 쓰는 코드는 libs/ 에 둔다. 폴더를 만들고 pyproject.toml 을 넣으면 구성원이 된다.
+members = ["apps/*", "libs/*"]
+
+# 개발 도구는 구성원마다 적지 않고 여기 한 번만 적는다.
+[dependency-groups]
+dev = ["pytest>=9", "ruff>=0.14"]
+
+[tool.pytest.ini_options]
+testpaths = ["apps", "libs"]
+# 앱마다 tests/test_main.py 처럼 같은 이름의 테스트 파일이 생긴다. 기본 방식은 파일 이름으로 모듈을 올려 이름이 겹치면 실패한다.
+addopts = "--import-mode=importlib"
+
+[tool.ruff]
+line-length = 120
+# 이 파일에는 [project] 가 없어 ruff 가 Python 버전을 알아내지 못한다. .python-version · 구성원의 requires-python 과 맞춘다.
+target-version = "py315"
+
+[tool.ruff.lint]
+# 기본(E · F)에 import 정렬(I) · 흔한 버그(B) · 낡은 문법(UP)을 더했다.
+select = ["E", "F", "I", "B", "UP"]
