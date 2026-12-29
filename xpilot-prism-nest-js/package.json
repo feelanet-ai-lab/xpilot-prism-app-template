@@ -18,8 +18,8 @@
     "prism:entities": "node scripts/prism-entities/pull-prism-entities.mts"
   },
   "dependencies": {
-    "@feelanet/xpilot-prism-database": "0.1.2-alpha",
-    "@feelanet/xpilot-prism-storage": "0.1.0-alpha",
+    "@feelanet/xpilot-prism-database": "0.1.2",
+    "@feelanet/xpilot-prism-storage": "0.1.0",
     "@modelcontextprotocol/server": "^2.6.0",
     "@nats-io/transport-node": "^3.5.0",
     "@nestjs/common": "^12.7.5",
