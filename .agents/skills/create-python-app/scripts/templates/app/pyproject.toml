@@ -1,0 +1,18 @@
+[project]
+name = "__APP__"
+version = "0.0.1"
+description = ""
+requires-python = ">=3.15"
+# 이 서버가 쓰는 프레임워크 · 라이브러리는 여기에 더한다(uv add --package __APP__ <이름>).
+dependencies = ["entity-core"]
+
+[project.scripts]
+__APP__ = "__APP_SNAKE__.main:main"
+
+# entity-core 를 PyPI 가 아니라 이 워크스페이스의 libs/entity-core 에서 가져온다.
+[tool.uv.sources]
+entity-core = { workspace = true }
+
+[build-system]
+requires = ["uv_build>=0.14.0,<0.15.0"]
+build-backend = "uv_build"

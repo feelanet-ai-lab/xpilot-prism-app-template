@@ -1,0 +1,4 @@
+# docker build 가 프로젝트 폴더를 통째로 읽으므로 설치 · 빌드 결과물을 뺀다.
+node_modules
+dist
+coverage

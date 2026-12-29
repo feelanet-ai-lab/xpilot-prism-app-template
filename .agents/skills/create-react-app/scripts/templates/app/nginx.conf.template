@@ -1,0 +1,10 @@
+# 배포된 컨테이너에서 정적 파일을 내보내는 nginx 설정(Dockerfile 이 쓴다). 개발 중에는 쓰지 않는다 — Vite 가 직접 내보낸다.
+server {
+  listen ${PORT};
+  root /usr/share/nginx/html;
+
+  # 화면 주소는 파일이 아니므로 index.html 로 돌린다. 경로는 xpilot-prism.yaml 의 ingress 경로와 같다.
+  location __BASE__ {
+    try_files $uri $uri/ __BASE__index.html;
+  }
+}

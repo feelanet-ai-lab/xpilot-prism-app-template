@@ -1,0 +1,76 @@
+// __APP__ 앱의 파이프라인. 단계: 설치 → 검사 → 빌드 → 이미지 빌드 → 푸시 → Xpilot Beacon 에 완료 알림.
+// 이미지 이름은 <레지스트리 주소>/prism-app-<app id>/__APP__:<태그> 이고, 태그는 파이프라인을 시작시키는 쪽이 IMAGE_TAG 로 넘긴다.
+// IMAGE_TAG 가 비어 있으면(코드가 바뀌어 돈 경우) 이미지 단계는 건너뛴다.
+// 실행기에 필요한 것: Python · pip, 이미지 단계에는 docker.
+// Jenkins 에서 이 파일을 가리키는 프로젝트를 한 번 만들어야 돈다.
+pipeline {
+  agent any
+
+  parameters {
+    string(name: 'IMAGE_TAG', defaultValue: '', description: 'Container image tag, for example dev-1. The image steps are skipped when it is empty.')
+  }
+
+  stages {
+    stage('__APP__') {
+      // 이 앱의 프로젝트 폴더가 바뀌었거나 이미지 태그를 받았을 때만 돈다.
+      // 같은 프로젝트의 공용 코드가 바뀌어도 돌아야 해서 앱 폴더가 아니라 프로젝트 폴더를 본다.
+      when {
+        anyOf {
+          changeset '__PROJECT__/**'
+          expression { params.IMAGE_TAG != '' }
+        }
+      }
+      stages {
+        stage('Install') {
+          steps {
+            dir('__PROJECT__') {
+              sh '''
+              python -m pip install uv==0.14.0
+              uv sync --all-packages --locked
+              '''
+            }
+          }
+        }
+        stage('Check') {
+          steps {
+            dir('__PROJECT__') {
+              sh '''
+              uv run ruff check
+              uv run pytest
+              '''
+            }
+          }
+        }
+        stage('Build image') {
+          when { expression { params.IMAGE_TAG != '' } }
+          steps {
+            sh '''
+            APP_ID="$(sed -n 's/^xpilotPrismAppId: *//p' xpilot-prism.yaml | tr -d '\\r')"
+            docker build --file __PROJECT__/apps/__APP__/Dockerfile --tag "prism-app-$APP_ID/__APP__:$IMAGE_TAG" __PROJECT__
+            '''
+          }
+        }
+        // 미정: Xpilot Beacon 을 거쳐 이미지를 올리는 방법(Beacon 주소 · 이미지 이름의 맨 앞 자리)이 정해지지 않았다. 정해지면 이 단계를 채운다.
+        stage('Push image') {
+          when { expression { params.IMAGE_TAG != '' } }
+          steps {
+            sh '''
+            echo "The push step is not defined yet: how a pipeline pushes the image through Xpilot Beacon has not been decided."
+            exit 1
+            '''
+          }
+        }
+        // 미정: Xpilot Beacon 에 완료를 알리는 방법(경로 · 본문)이 정해지지 않았다. 정해지면 이 단계를 채운다. 올린 이미지의 태그(IMAGE_TAG)를 함께 보낸다.
+        stage('Notify Xpilot Beacon') {
+          when { expression { params.IMAGE_TAG != '' } }
+          steps {
+            sh '''
+            echo "The notify step is not defined yet: how a pipeline tells Xpilot Beacon that the image is ready has not been decided."
+            exit 1
+            '''
+          }
+        }
+      }
+    }
+  }
+}
