@@ -38,8 +38,8 @@
           },
           {
             "name": "@nestjs/typeorm",
-            "importNames": ["InjectRepository", "TypeOrmModule"],
-            "message": "Prism DB 는 PrismDatabaseModule.forRoot 로 등록하고 @InjectDataSource(이름) 으로 받습니다. @InjectRepository 와 TypeOrmModule 은 쓰지 않습니다."
+            "importNames": ["InjectDataSource", "InjectRepository", "TypeOrmModule"],
+            "message": "Prism DB 는 PrismDatabaseModule.forRoot 로 등록하고 @feelanet/xpilot-prism-database 의 @InjectPrismDataSource(이름) 으로 받습니다. 연결 이름은 생략할 수 없습니다. @nestjs/typeorm 의 @InjectDataSource · @InjectRepository · TypeOrmModule 은 쓰지 않습니다."
           }
         ]
       }
