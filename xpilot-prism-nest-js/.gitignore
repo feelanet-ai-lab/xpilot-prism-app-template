@@ -1,0 +1,4 @@
+# 설치 · 빌드 · 커버리지 결과물. Prism 이 이 템플릿을 레포지토리에 넣을 때도 이 폴더들은 넣지 않는다.
+node_modules
+dist
+coverage
