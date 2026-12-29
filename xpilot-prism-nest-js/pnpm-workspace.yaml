@@ -11,3 +11,5 @@ minimumReleaseAgeExclude:
   - '@nestjs/testing@12.7.5'
   - '@nestjs/typeorm@12.0.4'
   - '@feelanet/xpilot-prism-database@0.1.1-alpha'
+  - '@feelanet/xpilot-prism-storage@0.1.0-alpha'
+  - '@feelanet/xpilot-prism-core@0.1.0-alpha'
