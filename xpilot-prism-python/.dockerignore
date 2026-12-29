@@ -1,0 +1,5 @@
+# docker build 가 프로젝트 폴더를 통째로 읽으므로 설치 · 캐시 결과물을 뺀다.
+.venv
+**/__pycache__
+.pytest_cache
+.ruff_cache

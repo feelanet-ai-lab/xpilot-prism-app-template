@@ -8,14 +8,14 @@ A pnpm + Turborepo monorepo.
 
 | Path | What it is |
 | --- | --- |
-| `apps/web` | The application (Vite + React + TypeScript + Tailwind CSS v4) |
+| `apps/<app>` | An application (Vite + React + TypeScript + Tailwind CSS v4). There is none until you create one with the `create-react-app` skill (`.agents/skills/create-react-app` at the repository root) |
 | `packages/ui` | shadcn/ui components, shared styles and theme tokens (`@workspace/ui`) |
 
-Run commands from this folder: `pnpm dev`, `pnpm build`, `pnpm lint`, `pnpm typecheck`.
+Run commands from this folder: `pnpm --filter <app> dev`, `pnpm build`, `pnpm lint`, `pnpm typecheck`. In a Prism VM the dev server is started for you; do not start another one.
 
 ## Feature-Sliced Design
 
-`apps/web/src` follows [Feature-Sliced Design](https://feature-sliced.design). Layers, top to bottom:
+`apps/<app>/src` follows [Feature-Sliced Design](https://feature-sliced.design). Layers, top to bottom:
 
 | Layer | Holds | Example |
 | --- | --- | --- |
@@ -45,8 +45,8 @@ When unsure where code goes: is it one screen (`pages`), one user action (`featu
   pnpm dlx shadcn@latest add <component> --overwrite -c packages/ui
   ```
 
-  Use `-c packages/ui`, not `-c apps/web`: with the app as the target, the hooks and npm dependencies of a component land in the app and the UI package no longer compiles.
-- Components you compose for this app go in `apps/web/src/shared/ui` (no business meaning) or in a slice's `ui/` segment.
+  Use `-c packages/ui`, not `-c apps/<app>`: with the app as the target, the hooks and npm dependencies of a component land in the app and the UI package no longer compiles.
+- Components you compose for this app go in `apps/<app>/src/shared/ui` (no business meaning) or in a slice's `ui/` segment.
 - Do not hand-write a component that shadcn/ui provides, and do not edit generated primitives for a one-off need — pass `className` instead.
 - Components are built on Base UI. To render a trigger as another element use the `render` prop (`<SheetTrigger render={<Button />}>`), not `asChild`.
 - Style with Tailwind utility classes and the theme tokens (`bg-background`, `text-muted-foreground`, …). Do not hard-code colors; both light and dark themes must work.
@@ -56,7 +56,7 @@ When unsure where code goes: is it one screen (`pages`), one user action (`featu
 
 Every text a user can see or a screen reader can read — including `aria-label`, placeholders and error messages — goes through i18n. No literal UI text in components.
 
-- Messages live in `apps/web/src/shared/i18n/locales`. `en.ts` is the reference; every other language must have exactly the same keys, and the type check fails when one is missing.
+- Messages live in `apps/<app>/src/shared/i18n/locales`. `en.ts` is the reference; every other language must have exactly the same keys, and the type check fails when one is missing.
 - Read them with `const { t } = useTranslation()` from `react-i18next`. Keys are type-checked: `t("home.title")`.
 - Group keys by the slice that uses them (`home.*`, `switchLanguage.*`).
 - When you add a text, add it to **every** locale file in the same change.

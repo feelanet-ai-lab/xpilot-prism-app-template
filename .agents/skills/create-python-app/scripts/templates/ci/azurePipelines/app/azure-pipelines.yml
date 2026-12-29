@@ -1,0 +1,59 @@
+# __APP__ 앱의 파이프라인. 단계: 설치 → 검사 → 빌드 → 이미지 빌드 → 푸시 → Xpilot Beacon 에 완료 알림.
+# 이미지 이름은 <레지스트리 주소>/prism-app-<app id>/__APP__:<태그> 이고, 태그는 파이프라인을 시작시키는 쪽이 IMAGE_TAG 로 넘긴다.
+# IMAGE_TAG 가 비어 있으면(코드가 바뀌어 돈 경우) 이미지 단계는 건너뛴다.
+# 실행기에 필요한 것: Python · pip, 이미지 단계에는 docker.
+# Azure DevOps 에서 이 파일로 파이프라인을 한 번 만들어야 돈다.
+
+# 이 앱의 프로젝트 폴더가 바뀐 때만 돈다. 같은 프로젝트의 공용 코드가 바뀌어도 돌아야 해서 앱 폴더가 아니라 프로젝트 폴더를 본다.
+trigger:
+  branches:
+    include:
+      - "*"
+  paths:
+    include:
+      - "__PROJECT__/*"
+
+pr: none
+
+parameters:
+  - name: IMAGE_TAG
+    displayName: Container image tag, for example dev-1. The image steps are skipped when it is empty.
+    type: string
+    default: ""
+
+# 실행기는 쓰는 환경에 맞게 바꾼다.
+pool:
+  vmImage: ubuntu-latest
+
+steps:
+  - bash: |
+      python -m pip install uv==0.14.0
+      uv sync --all-packages --locked
+    displayName: Install
+    workingDirectory: __PROJECT__
+
+  - bash: |
+      uv run ruff check
+      uv run pytest
+    displayName: Check
+    workingDirectory: __PROJECT__
+
+  - ${{ if ne(parameters.IMAGE_TAG, '') }}:
+      - bash: |
+          APP_ID="$(sed -n 's/^xpilotPrismAppId: *//p' xpilot-prism.yaml | tr -d '\r')"
+          docker build --file __PROJECT__/apps/__APP__/Dockerfile --tag "prism-app-$APP_ID/__APP__:$IMAGE_TAG" __PROJECT__
+        displayName: Build image
+        env:
+          IMAGE_TAG: ${{ parameters.IMAGE_TAG }}
+
+      # 미정: Xpilot Beacon 을 거쳐 이미지를 올리는 방법(Beacon 주소 · 이미지 이름의 맨 앞 자리)이 정해지지 않았다. 정해지면 이 단계를 채운다.
+      - bash: |
+          echo "The push step is not defined yet: how a pipeline pushes the image through Xpilot Beacon has not been decided."
+          exit 1
+        displayName: Push image
+
+      # 미정: Xpilot Beacon 에 완료를 알리는 방법(경로 · 본문)이 정해지지 않았다. 정해지면 이 단계를 채운다. 올린 이미지의 태그(IMAGE_TAG)를 함께 보낸다.
+      - bash: |
+          echo "The notify step is not defined yet: how a pipeline tells Xpilot Beacon that the image is ready has not been decided."
+          exit 1
+        displayName: Notify Xpilot Beacon

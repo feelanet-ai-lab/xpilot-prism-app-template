@@ -1,22 +1,13 @@
 {
   "$schema": "https://json.schemastore.org/nest-cli",
   "collection": "@nestjs/schematics",
-  "sourceRoot": "apps/xpilot-prism-nest-js/src",
+  "sourceRoot": "apps/entity-core/src",
   "compilerOptions": {
     "deleteOutDir": true,
     "builder": "rspack",
-    "tsConfigPath": "apps/xpilot-prism-nest-js/tsconfig.app.json"
+    "tsConfigPath": "apps/entity-core/tsconfig.app.json"
   },
   "projects": {
-    "xpilot-prism-nest-js": {
-      "type": "application",
-      "root": "apps/xpilot-prism-nest-js",
-      "entryFile": "main",
-      "sourceRoot": "apps/xpilot-prism-nest-js/src",
-      "compilerOptions": {
-        "tsConfigPath": "apps/xpilot-prism-nest-js/tsconfig.app.json"
-      }
-    },
     "entity-core": {
       "type": "application",
       "root": "apps/entity-core",
@@ -28,5 +19,5 @@
     }
   },
   "monorepo": true,
-  "root": "apps/xpilot-prism-nest-js"
+  "root": "apps/entity-core"
 }

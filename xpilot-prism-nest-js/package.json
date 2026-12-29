@@ -8,10 +8,6 @@
   "scripts": {
     "build": "nest build",
     "format": "prettier --write \"apps/**/*.ts\"",
-    "start": "nest start",
-    "start:dev": "nest start --watch",
-    "start:debug": "nest start --debug --watch",
-    "start:prod": "node dist/apps/xpilot-prism-nest-js/main",
     "lint": "oxlint --type-aware apps",
     "typecheck": "node node_modules/typescript-7/bin/tsc -p tsconfig.typecheck.json",
     "test": "vitest run",
