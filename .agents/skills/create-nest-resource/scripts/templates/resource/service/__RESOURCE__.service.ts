@@ -1,5 +1,5 @@
 import { Injectable } from "@nestjs/common";
-import { InjectDataSource } from "@nestjs/typeorm";
+import { InjectPrismDataSource } from "@feelanet/xpilot-prism-database";
 import { DataSource } from "typeorm";
 import { Create__PASCAL_SINGULAR__Dto } from "../dto/create-__SINGULAR__.dto";
 import { FindMany__PASCAL__QueryDto } from "../dto/find-many-__RESOURCE__.dto";
@@ -11,7 +11,8 @@ import { __PASCAL__Repository } from "../repository/__RESOURCE__.repository";
 @Injectable()
 export class __PASCAL__Service {
   constructor(
-    @InjectDataSource("__CONNECTION__") private readonly dataSource: DataSource,
+    @InjectPrismDataSource("__CONNECTION__")
+    private readonly dataSource: DataSource,
     private readonly __CAMEL__Repository: __PASCAL__Repository,
   ) {}
 

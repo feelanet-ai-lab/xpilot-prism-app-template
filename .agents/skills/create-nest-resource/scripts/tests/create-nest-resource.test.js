@@ -95,7 +95,7 @@ test("Repository 는 받아 온 엔티티로 CommonEntityRepository 를 상속�
   );
   assert.match(repository, /import \{ CommonEntityRepository \} from "@feelanet\/xpilot-prism-database";/);
   assert.match(repository, /extends CommonEntityRepository\(\s*OrderItemEntity,/);
-  assert.match(readRepositoryFile(root, `${RESOURCE_DIR}/service/order-items.service.ts`), /@InjectDataSource\("sales"\)/);
+  assert.match(readRepositoryFile(root, `${RESOURCE_DIR}/service/order-items.service.ts`), /@InjectPrismDataSource\("sales"\)/);
   assert.equal(listRepositoryFiles(root).some((file) => file.startsWith(`${RESOURCE_DIR}/entities/`)), false);
 });
 

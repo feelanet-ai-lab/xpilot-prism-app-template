@@ -1,5 +1,5 @@
 xpilotTenancyId: your-tenancy-id-here
 xpilotPrismAppId: your-app-id-here
-xpilotPrismAppTemplateVersion: 0.0.3-alpha
+xpilotPrismAppTemplateVersion: 0.0.4-alpha
 # 이 레포지토리의 앱들. Prism VM 과 배포가 같이 읽는다. 손으로 더하지 않고 앱 추가 skill 이 적는다(CLAUDE.md).
 apps: []
