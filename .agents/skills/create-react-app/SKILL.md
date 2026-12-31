@@ -67,7 +67,7 @@ description: Add a React (Vite) app to xpilot-prism-react-js (source, Dockerfile
 ## 하지 않는 것
 
 - 푸시 · Xpilot Beacon 완료 알림 단계는 아직 정해지지 않아 파이프라인 파일에 자리만 있습니다. 이미지 태그(`IMAGE_TAG`)가 넘어오면 그 단계에서 실패하도록 되어 있습니다. 주소나 요청 모양을 지어서 채우지 않습니다.
-- 인증은 넣지 않습니다.
+- 인증은 넣지 않습니다. 로그인이 필요하면 직접 만들지 않고 [add-realm-login](../add-realm-login/SKILL.md) skill 을 씁니다.
 
 ## 다음
 

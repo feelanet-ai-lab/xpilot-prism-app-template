@@ -36,6 +36,20 @@ Rules:
 
 When unsure where code goes: is it one screen (`pages`), one user action (`features`), a business object (`entities`), or meaningless without context (`shared`)? Start in the page and move code down only when a second place needs it.
 
+## Keep it small
+
+People read and maintain this code. Every extra file, type, hook and component is one more place to follow, so write the least code that solves the request.
+
+- **Start in the page.** Write a new screen inside its `pages/<name>` slice. Create a widget, feature or entity only when a second place needs the same code, or when the rules above put it there (a user action is a feature).
+- **No helper for one caller.** A function, hook or component used in one file stays in that file. A custom hook that only wraps one `useState` or one `useEffect` is not a hook: write it inline.
+- **Do not wrap.** No component that only passes props to a shadcn/ui component, and no function that only calls another one.
+- **Do not declare a type that already exists.** Use the type the API client, the library or the component already gives (`React.ComponentProps<typeof Button>`), and let TypeScript infer the rest. No `interface` for an object used once; type the props of a component inline unless another file needs them.
+- **No global state for local needs.** State lives in the component that uses it. Lift it, or add a context or a store, only when two distant components need the same value.
+- **Build only what was asked.** No props, variants, options or config for a need that does not exist yet.
+- **Use what is there first**: `packages/ui`, the browser and React, then the packages already installed. Add a dependency only when none of them does the job.
+
+Before you finish, look at every file, type, hook and component you added. If it has one user, merge it into that user. If it has none, delete it.
+
 ## UI components
 
 - Every shadcn/ui component is already installed in `packages/ui/src/components`. Import it from `@workspace/ui/components/<name>`; look in that folder before building anything.
@@ -51,6 +65,14 @@ When unsure where code goes: is it one screen (`pages`), one user action (`featu
 - Components are built on Base UI. To render a trigger as another element use the `render` prop (`<SheetTrigger render={<Button />}>`), not `asChild`.
 - Style with Tailwind utility classes and the theme tokens (`bg-background`, `text-muted-foreground`, …). Do not hard-code colors; both light and dark themes must work.
 - Icons come from `lucide-react`.
+
+## Sign-in
+
+The app never builds its own login. Do not create a login page, a sign-up page, a password field or a provider button: the Xpilot Realm draws them. Follow the `add-realm-login` skill (`.agents/skills/add-realm-login` at the repository root).
+
+- Send the user to the realm with `login()` of `@feelanet/xpilot-prism-realm-browser`. Keep the one client in `shared/auth`.
+- Do not hard-code a realm address or a client id, and do not copy the tokens into local storage, cookies or a state store.
+- Do not read the user from the token. Ask the backend who the user is.
 
 ## Languages
 
