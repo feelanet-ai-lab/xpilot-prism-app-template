@@ -106,6 +106,12 @@ description: Add sign-in to an Xpilot Prism app by redirecting users to the Xpil
 3. **앱이 시작할 때 로그인을 마무리하고, 로그인돼 있지 않으면 realm 으로 보냅니다.** `app/` 의 진입점에서 화면을 그리기 전에 합니다.
 
    ```ts
+   // realm 이 로그아웃을 알리려고 숨긴 프레임으로 연 페이지다. 화면을 그리지 않고 로그인도 요구하지 않는다.
+   if (realm.isFrontChannelLogout()) {
+     realm.handleFrontChannelLogout();
+     return;
+   }
+
    if (realm.isRedirectCallback()) {
      const returnTo = await realm.handleRedirectCallback();
      window.history.replaceState(null, "", returnTo);
@@ -119,6 +125,8 @@ description: Add sign-in to an Xpilot Prism app by redirecting users to the Xpil
      await realm.login(); // 페이지를 떠난다
    }
    ```
+
+   첫 블록은 다른 앱에서 한 로그아웃을 받는 자리입니다. realm 에서 로그아웃하면 realm 이 이 앱의 `/prism-realm-front-channel-logout` 을 숨긴 프레임으로 열고, `handleFrontChannelLogout()` 이 열려 있는 이 앱의 탭들에 알려 들고 있던 토큰을 버리게 합니다. 그 뒤 `getAccessToken()` 은 `null` 입니다. 이 경로에서는 화면을 그리지 않으므로 진입점의 나머지를 건너뜁니다(위 `return` 은 진입점 함수 안에 있을 때의 모양입니다). 다른 검사보다 먼저 둡니다.
 
    로그인 없이 보여 줄 화면이 있는 앱이면 두 번째 블록을 그 화면에서는 건너뜁니다. 그때도 로그인 화면을 만들지 않고, "로그인" 버튼이 `realm.login()` 을 부르게만 합니다.
 
@@ -136,6 +144,8 @@ description: Add sign-in to an Xpilot Prism app by redirecting users to the Xpil
    - `403` 이면 다시 보내지 않습니다. realm 에서 지워졌거나 접속이 꺼진 사용자라 새 토큰으로도 같습니다. 접근할 수 없다는 화면을 보여 줍니다.
 
 5. **로그아웃은 `realm.logout()` 을 부릅니다.** 토큰을 지우고 realm 의 로그아웃으로 보낸 뒤 `postLogoutRedirectUri` 로 돌아옵니다.
+
+   다른 앱에서 로그아웃했을 때 이 앱의 로그인도 바로 끝나게 하려면 realm client 의 "프런트 채널 로그아웃 URL" 에 `https://<앱 호스트>/prism-realm-front-channel-logout` 을 적어야 합니다. Prism 화면에서 사용자가 합니다. 코드로 할 수 없으니 사용자에게 알립니다. 적지 않아도 로그인은 토큰을 갱신할 때 끝납니다.
 
 6. **사용자에게 보이는 글은 i18n 으로 씁니다.** 접근할 수 없다는 안내 · 로그아웃 버튼의 글도 같습니다.
 
