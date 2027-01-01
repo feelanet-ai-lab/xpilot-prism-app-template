@@ -6,4 +6,4 @@
 
 코드는 단순하게 씁니다. 한 곳에서만 쓰는 헬퍼 · 유틸 함수와 type 을 만들지 않고, 프레임워크 문서가 정한 층만 씁니다([CLAUDE.md](CLAUDE.md) 의 "코드는 단순하게, 층을 지켜서 쓴다").
 
-로그인은 앱 안에 만들지 않습니다(로그인 화면 · 비밀번호 저장 · 토큰 발급). Xpilot Realm 으로 보내는 `add-realm-login` skill 을 씁니다.
+로그인은 앱 안에 만들지 않습니다(로그인 화면 · 비밀번호 저장 · 토큰 발급). Xpilot Realm 으로 보내는 `add-realm-login` skill 을 씁니다. 사용자 · 그룹의 조회와 관리도 앱에 테이블을 만들지 않고 `manage-realm-users` skill 을 씁니다.

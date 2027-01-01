@@ -34,6 +34,7 @@ Xpilot Prism App 의 레포지토리입니다. 프레임워크마다 프로젝�
 앱의 로그인은 Xpilot Realm 이 맡습니다. 로그인 화면 · 회원가입 · 비밀번호 입력 · 소셜 로그인 버튼을 만들지 않고, 백엔드에 로그인용 사용자 테이블 · 비밀번호 저장 · 토큰 발급을 만들지 않습니다. 화면은 사용자를 realm 으로 보내고, 백엔드는 realm 이 발급한 토큰을 확인합니다.
 
 - 로그인 · 로그아웃 · 인증 · "지금 로그인한 사용자" 가 필요하면 아래 `add-realm-login` skill 을 따릅니다.
+- 사용자 목록 · 검색 · 등록 · 수정 · 삭제, 그룹과 구성원이 필요하면 아래 `manage-realm-users` skill 을 따릅니다. 사용자 · 그룹 테이블을 앱에 따로 만들지 않습니다.
 - `passport` · `@nestjs/jwt` · `bcrypt` 같은 인증 패키지를 더하지 않습니다.
 
 ## Skill
@@ -47,4 +48,5 @@ Xpilot Prism App 의 레포지토리입니다. 프레임워크마다 프로젝�
 | create-python-app | "Python 앱/서버 추가/생성", "Python 으로 서버 만들어줘" | [.agents/skills/create-python-app/SKILL.md](.agents/skills/create-python-app/SKILL.md) |
 | create-nest-resource | "리소스 추가/생성", "Nest 앱에 API/CRUD 추가", "테이블의 API 만들어줘" | [.agents/skills/create-nest-resource/SKILL.md](.agents/skills/create-nest-resource/SKILL.md) |
 | add-realm-login | "로그인/로그아웃 추가", "인증 붙여줘", "회원가입 만들어줘", "API 를 로그인한 사용자만 쓰게", "현재 사용자 정보" | [.agents/skills/add-realm-login/SKILL.md](.agents/skills/add-realm-login/SKILL.md) |
+| manage-realm-users | "사용자 목록/검색", "사용자 관리 화면", "사용자 추가/수정/삭제", "담당자 고르기", "그룹 만들기", "그룹에 사람 넣기/빼기", "그룹별 권한" | [.agents/skills/manage-realm-users/SKILL.md](.agents/skills/manage-realm-users/SKILL.md) |
 | add-workflow | "Workflow 연결/실행", "AI 에이전트 붙여줘", "챗봇/채팅 만들어줘", "버튼 누르면 AI 가 처리하게" | [.agents/skills/add-workflow/SKILL.md](.agents/skills/add-workflow/SKILL.md) |

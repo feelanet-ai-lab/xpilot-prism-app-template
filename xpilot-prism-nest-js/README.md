@@ -13,6 +13,7 @@ pnpm test
 
 - `apps/<app>` — an application. There is none at first: create one with the `create-nest-app` skill (`.agents/skills/create-nest-app` at the repository root). Add a resource to an application with the `create-nest-resource` skill.
 - Sign-in — an application never builds its own login (no user table for sign-in, no password handling, no token issuing, no `passport` / `@nestjs/jwt`). The Xpilot Realm signs users in and the application checks its tokens with `@feelanet/xpilot-prism-realm`. Follow the `add-realm-login` skill (`.agents/skills/add-realm-login` at the repository root).
+- Users and groups — list, search, create, change and delete the users of the realm, and its groups and their members, with the same `@feelanet/xpilot-prism-realm`. Do not build user or group tables. Follow the `manage-realm-users` skill (`.agents/skills/manage-realm-users` at the repository root).
 - Agentic AI workflows — run a workflow bound to the application with `@feelanet/xpilot-prism-workflow`: a chat with an agent, a button that starts a long task, a run started by an event. Follow the `add-workflow` skill (`.agents/skills/add-workflow` at the repository root).
 - Code rules — see [Code rules](#code-rules) below. Read them before you write or change application code.
 - `apps/entity-core` — the Prism database entities shared by the applications. Pull them with `pnpm prism:entities <Prism database id> <folder>`; do not write them by hand.

@@ -69,7 +69,9 @@ description: Add sign-in to an Xpilot Prism app by redirecting users to the Xpil
    }
    ```
 
-   `user` 의 칸은 `id` · `email` · `emailVerified` · `displayName` · `givenName` · `familyName` · `locale` · `timezone` 입니다. realm 에 없는 값은 `null` 입니다. 요청 밖에서 사용자를 읽을 때는 `PrismRealmUsersService.findOne(userId)` 를 주입받아 씁니다.
+   `user` 의 칸은 `id` · `email` · `emailVerified` · `displayName` · `givenName` · `familyName` · `locale` · `timezone` · `company` · `department` · `jobTitle` 입니다. realm 에 없는 값은 `null` 입니다. 요청 밖에서 사용자를 읽을 때는 `PrismRealmUsersService.findOne(userId)` 를 주입받아 씁니다.
+
+   사용자 목록 · 검색 · 등록 · 수정 · 삭제나 그룹이 필요하면 [manage-realm-users](../manage-realm-users/SKILL.md) skill 을 따릅니다.
 
 5. **검사합니다.** `pnpm lint && pnpm typecheck && pnpm test`
 
