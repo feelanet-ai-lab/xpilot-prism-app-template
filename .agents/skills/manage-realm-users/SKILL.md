@@ -58,7 +58,7 @@ description: List, search, create, update and delete the users of the Xpilot Rea
 
    // PrismRealmGroupsService
    await groups.findMany({ search, page, perPage }); // 이름에서 찾습니다
-   await groups.findManyByUser(userId); // 이 사용자가 속한 그룹
+   await groups.findMemberOf(userId); // 이 사용자가 속한 그룹
    await groups.findOne(groupId); // 없으면 null
    await groups.create({ displayName, description }); // 구성원은 만든 뒤에 넣습니다
    await groups.update(groupId, { description });
