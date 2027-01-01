@@ -47,3 +47,4 @@ Xpilot Prism App 의 레포지토리입니다. 프레임워크마다 프로젝�
 | create-python-app | "Python 앱/서버 추가/생성", "Python 으로 서버 만들어줘" | [.agents/skills/create-python-app/SKILL.md](.agents/skills/create-python-app/SKILL.md) |
 | create-nest-resource | "리소스 추가/생성", "Nest 앱에 API/CRUD 추가", "테이블의 API 만들어줘" | [.agents/skills/create-nest-resource/SKILL.md](.agents/skills/create-nest-resource/SKILL.md) |
 | add-realm-login | "로그인/로그아웃 추가", "인증 붙여줘", "회원가입 만들어줘", "API 를 로그인한 사용자만 쓰게", "현재 사용자 정보" | [.agents/skills/add-realm-login/SKILL.md](.agents/skills/add-realm-login/SKILL.md) |
+| add-workflow | "Workflow 연결/실행", "AI 에이전트 붙여줘", "챗봇/채팅 만들어줘", "버튼 누르면 AI 가 처리하게" | [.agents/skills/add-workflow/SKILL.md](.agents/skills/add-workflow/SKILL.md) |
