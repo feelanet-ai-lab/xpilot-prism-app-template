@@ -1,6 +1,6 @@
 ---
 name: add-realm-login
-description: Add sign-in to an Xpilot Prism app by redirecting users to the Xpilot Realm bound to the app (NestJS guard with @feelanet/xpilot-prism-realm, browser redirect with @feelanet/xpilot-prism-realm-browser). Use when asked to add login, sign-in, sign-up, logout, authentication, a protected API, or "who is the current user".
+description: Add sign-in to an Xpilot Prism app by redirecting users to the Xpilot Realm bound to the app (NestJS guard with @feelanet/xpilot-prism-realm, browser redirect with @feelanet/xpilot-prism-realm-browser). Use when asked to add login, sign-in, sign-up, logout, a password change link, authentication, a protected API, or "who is the current user".
 ---
 
 # 로그인 추가 (Xpilot Realm)
@@ -14,7 +14,7 @@ description: Add sign-in to an Xpilot Prism app by redirecting users to the Xpil
 
 ## 규칙
 
-- **로그인을 앱 안에 만들지 않습니다.** 로그인 화면 · 회원가입 화면 · 비밀번호 입력 칸 · 소셜 로그인 버튼 · 비밀번호 찾기를 만들지 않습니다. 모두 realm 이 그립니다. 앱은 `login()` 으로 보내기만 합니다.
+- **로그인을 앱 안에 만들지 않습니다.** 로그인 화면 · 회원가입 화면 · 비밀번호 입력 칸 · 소셜 로그인 버튼 · 비밀번호 찾기 · 비밀번호 변경 화면을 만들지 않습니다. 모두 realm 이 그립니다. 앱은 `login()` 으로 보내기만 합니다.
 - **백엔드에 로그인용 사용자 테이블 · 비밀번호 저장 · 토큰 발급 · 세션을 만들지 않습니다.** `passport` · `@nestjs/jwt` · `bcrypt` 같은 인증 패키지를 더하지 않습니다. 사용자별 데이터가 필요하면 realm 사용자의 `id` 를 키로 씁니다.
 - **realm 주소 · client id · 키를 코드나 env 에 적지 않습니다.** 환경마다 다르고, 라이브러리가 실행 중에 Prism 에서 읽습니다.
 - **화면은 토큰에서 사용자를 읽지 않습니다.** "지금 누구인가" 는 백엔드에 묻습니다. 백엔드가 요청마다 realm 에 확인한 값이 맞는 값입니다.
@@ -147,9 +147,26 @@ description: Add sign-in to an Xpilot Prism app by redirecting users to the Xpil
 
    다른 앱에서 로그아웃했을 때 이 앱의 로그인도 바로 끝나게 하려면 realm client 의 "프런트 채널 로그아웃 URL" 에 `https://<앱 호스트>/prism-realm-front-channel-logout` 을 적어야 합니다. Prism 화면에서 사용자가 합니다. 코드로 할 수 없으니 사용자에게 알립니다. 적지 않아도 로그인은 토큰을 갱신할 때 끝납니다.
 
-6. **사용자에게 보이는 글은 i18n 으로 씁니다.** 접근할 수 없다는 안내 · 로그아웃 버튼의 글도 같습니다.
+6. **암호 변경은 realm 의 화면으로 가는 링크만 둡니다.** 앱에 암호 입력 칸을 만들지 않습니다. 사용자 메뉴처럼 로그아웃이 있는 자리에 둡니다.
 
-7. **검사합니다.** `pnpm --filter <앱 이름> lint && pnpm --filter <앱 이름> typecheck`
+   ```tsx
+   const passwordChangeUrl = await realm.getPasswordChangeUrl();
+
+   // null 이면 링크를 그리지 않는다 — 공개 앱이거나 realm 이 이 화면을 제공하지 않는다.
+   {passwordChangeUrl !== null && (
+     <a href={passwordChangeUrl} target="_blank" rel="noopener noreferrer">
+       {t("auth.changePassword")}
+     </a>
+   )}
+   ```
+
+   - 새 탭으로 엽니다. 그 화면은 암호를 바꾼 뒤 앱으로 돌려보내지 않습니다.
+   - 주소를 직접 조립하거나 코드에 적지 않습니다. `getPasswordChangeUrl()` 이 realm 의 OIDC 문서에서 읽습니다.
+   - 암호 없이 다른 방법(Google 등)으로만 로그인하는 사용자에게는 realm 의 화면이 바꿀 암호가 없다고 안내합니다. 앱에서 가려 숨기지 않습니다.
+
+7. **사용자에게 보이는 글은 i18n 으로 씁니다.** 접근할 수 없다는 안내 · 로그아웃 버튼 · 암호 변경 링크의 글도 같습니다.
+
+8. **검사합니다.** `pnpm --filter <앱 이름> lint && pnpm --filter <앱 이름> typecheck`
 
 토큰은 브라우저 탭의 session storage 에 있습니다. 다른 곳(local storage · 쿠키 · 상태 저장소)에 옮겨 담지 않습니다.
 
